@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入画早春 · 中国山水画3D沉浸卧游</title>
+  <!-- SHANSHUI_ASSETS_PLACEHOLDER -->
+  <link rel="stylesheet" href="css/song-aesthetic.css">
+</head>
+<body>
+  <!-- Full-bleed 3D / 2.5D Ink-Wash Stage -->
+  <div id="stage-container" role="region" aria-label="3D水墨山水画主舞台"></div>
+  <div class="stage-vignette" aria-hidden="true"></div>
+
+  <!-- Authentic Song Dynasty Silk Scroll Mounting Overlay (Act 1 Exterior) -->
+  <div id="song-scroll-mount" class="song-scroll-mount" aria-hidden="true">
+    <div class="scroll-top-bar">
+      <span class="scroll-rod-cap is-left"></span>
+      <div class="scroll-top-wood"></div>
+      <div class="scroll-top-silk"></div>
+      <span class="scroll-rod-cap is-right"></span>
+    </div>
+    <div class="scroll-side-brocade is-left"></div>
+    <div class="scroll-side-brocade is-right"></div>
+    <div class="scroll-bottom-rod">
+      <span class="scroll-rod-cap is-left"></span>
+      <div class="scroll-bottom-wood"></div>
+      <span class="scroll-rod-cap is-right"></span>
+    </div>
+    <article id="masterpiece-plaque" class="masterpiece-plaque xuan-surface scroll-brackets">
+      <div class="masterpiece-plaque-inner">
+        <div class="masterpiece-top-row">
+          <span class="seal-mark masterpiece-seal">宋轴</span>
+          <span id="masterpiece-pedigree" class="masterpiece-pedigree">公元 1072 年 · 台北故宫馆藏公版真迹</span>
+        </div>
+        <h2 id="masterpiece-title" class="masterpiece-title">北宋 · 郭熙《早春图》</h2>
+        <p id="masterpiece-subtitle" class="masterpiece-subtitle">3D立体浮雕解构北宋名作 · 亲历“可行、可望、可游、可居”</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Act 4 Composition & Void-Ratio Guide Box Overlay -->
+  <div id="dynasty-guide-overlay" hidden aria-hidden="true">
+    <div id="dynasty-guide-box" class="dynasty-guide-box">
+      <span id="dynasty-guide-label" class="dynasty-guide-label"></span>
+    </div>
+    <span id="dynasty-void-badge" class="dynasty-void-badge"></span>
+  </div>
+
+  <!-- Top Scroll Header Bar -->
+  <header id="top-bar">
+    <div class="brand-group">
+      <span class="seal-mark brand-seal" aria-hidden="true">早春<br>入画</span>
+      <h1 class="brand-title">入画早春 · 中国山水画沉浸卧游</h1>
+      <span class="masterpiece-tag">《早春图》立体画境</span>
+      <span id="fallback-badge" class="fallback-pill" hidden>2.5D 兼容视差模式</span>
+    </div>
+
+    <nav id="act-tabs" class="act-tabs" role="tablist" aria-label="四幕课程导航">
+      <button type="button" class="act-tab is-active" role="tab" aria-selected="true" data-act="woyou">一·卧游入画</button>
+      <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="sanyuan">二·三远透镜</button>
+      <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="cunfa">三·寻山问皴</button>
+      <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="dynasty">四·千年画境</button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" id="btn-audio" class="utility-btn" aria-pressed="true" title="开关古琴与溪水声效">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path id="audio-wave-1" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          <path id="audio-wave-2" d="M19 5.5a9 9 0 0 1 0 13"></path>
+        </svg>
+        <span id="audio-label">古琴声效</span>
+      </button>
+      <button type="button" id="btn-fullscreen" class="utility-btn" aria-pressed="false" title="全屏切换 (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span id="fullscreen-label">全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-Aligned Xuan-Paper Side Commentary Plaque (Acts 1, 2, 4) -->
+  <aside id="commentary-plaque" class="xuan-surface scroll-brackets" hidden aria-label="山水赏析解说签">
+    <div class="plaque-inner">
+      <div class="plaque-header">
+        <div class="plaque-meta-group">
+          <span id="plaque-badge" class="plaque-badge">卧游驿站</span>
+          <span id="plaque-meta" class="plaque-meta-pill" hidden></span>
+        </div>
+        <button type="button" id="btn-plaque-collapse" class="plaque-collapse-btn" aria-expanded="true" title="收起或展开解说签">收起 ▸</button>
+      </div>
+      <div id="plaque-body-wrap" class="plaque-body-wrap">
+        <h2 id="plaque-title" class="plaque-title"></h2>
+        <blockquote id="plaque-quote" class="plaque-quote"></blockquote>
+        <p id="plaque-body" class="plaque-body"></p>
+        <div id="plaque-extra" class="plaque-extra" hidden></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Act 3 Left-Center Cunfa Brush Studio Panel -->
+  <section id="cunfa-panel" class="xuan-surface scroll-brackets" hidden aria-label="第三幕寻山问皴交互画板">
+    <div id="cunfa-info-strip" class="cunfa-info-strip">
+      <div class="cunfa-info-main">
+        <div class="cunfa-title-row">
+          <h2 id="cunfa-title" class="cunfa-title">卷云皴</h2>
+          <span id="cunfa-master" class="cunfa-master-pill">北宋 · 郭熙《早春图》</span>
+          <span id="cunfa-object-badge" class="cunfa-object-badge">适合画：北方风化翻涌的云头奇峰</span>
+          <span id="cunfa-character" class="cunfa-char-badge">云涌千峰・灵动雄浑</span>
+          <span id="cunfa-stroke-count" class="cunfa-stroke-count">已落笔 0 笔</span>
+        </div>
+        <p id="cunfa-rule" class="cunfa-rule"></p>
+        <p id="cunfa-geology" class="cunfa-geology"></p>
+      </div>
+      <div class="cunfa-diagram-card">
+        <div id="cunfa-diagram-svg"></div>
+        <span class="cunfa-diagram-caption">运笔示意</span>
+      </div>
+    </div>
+    <div class="cunfa-studio-body">
+      <div class="cunfa-canvas-frame">
+        <!-- Direct mountEl MUST have padding: 0 for CunfaStudio._resize() -->
+        <div id="cunfa-mount"></div>
+      </div>
+      <aside id="cunfa-demo-window" class="cunfa-demo-window" aria-label="笔墨示范窗">
+        <div class="cunfa-demo-head">
+          <span class="cunfa-demo-window-title">笔墨示范窗</span>
+          <div class="cunfa-demo-tabs" role="tablist" aria-label="示范模式切换">
+            <button type="button" id="btn-cunfa-tab-image" class="cunfa-demo-tab is-active" role="tab" aria-selected="true" data-demo-tab="image">名作真迹</button>
+            <button type="button" id="btn-cunfa-tab-anim" class="cunfa-demo-tab" role="tab" aria-selected="false" data-demo-tab="anim">动态运笔</button>
+          </div>
+          <button type="button" id="btn-cunfa-demo-pause" class="cunfa-demo-pause-btn" aria-pressed="false" title="暂停或继续循环示范" hidden>暂停</button>
+        </div>
+        <div class="cunfa-demo-stage">
+          <canvas id="cunfa-demo-canvas" class="cunfa-demo-canvas" width="480" height="360" hidden></canvas>
+          <img id="cunfa-demo-ref-img" class="cunfa-demo-ref-img" alt="历代大师水墨真迹局部">
+        </div>
+        <p id="cunfa-demo-caption" class="cunfa-demo-caption"></p>
+        <div id="cunfa-demo-insight" class="cunfa-demo-insight"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Act 3 Peak Transformation Toast -->
+  <div id="cunfa-toast" class="cunfa-toast" hidden role="status" aria-live="polite"></div>
+
+  <!-- Bottom Interactive Dock -->
+  <div id="bottom-dock-wrap">
+    <button type="button" id="btn-dock-toggle" class="dock-collapse-handle" aria-expanded="true">收起互动栏 ▾</button>
+    <div id="bottom-dock" class="xuan-surface">
+      <!-- Act 1 Controls -->
+      <div id="dock-woyou" class="dock-panel" role="group" aria-label="第一幕踏春步程游历台">
+        <button type="button" id="btn-enter-painting" class="cta-seal-btn is-pulsing">
+          <span class="btn-title" id="enter-painting-title">破壁入画 · 踏春寻径</span>
+          <span class="btn-sub" id="enter-painting-sub">由平入立 · 踏入立体画境</span>
+        </button>
+        <button type="button" id="btn-auto-cruise" class="dock-btn auto-cruise-btn" aria-pressed="false">
+          <span class="btn-title" id="auto-cruise-title">▶ 影院巡游</span>
+          <span class="btn-sub" id="auto-cruise-sub">一镜穿林入画</span>
+        </button>
+        <button type="button" id="btn-walk-prev" class="dock-btn walk-prev-btn" hidden>
+          <span class="btn-title">← 回退</span>
+          <span class="btn-sub" id="walk-prev-sub">退回展轴</span>
+        </button>
+        <button type="button" id="btn-walk-next" class="cta-seal-btn walk-next-btn" hidden>
+          <span class="btn-title" id="walk-next-title">向前漫步 →</span>
+          <span class="btn-sub" id="walk-next-sub">踏过溪桥，步入双松石径</span>
+        </button>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <div id="woyou-walk-trail" class="walk-trail-strip" role="group" aria-label="四重卧游驿站"></div>
+        <div id="woyou-scrubber-wrap" class="woyou-scrubber-wrap" hidden>
+          <span class="woyou-scrubber-label">步移画境</span>
+          <input type="range" id="woyou-walk-scrubber" class="woyou-walk-scrubber" min="20" max="100" step="1" value="25" aria-label="步移画境连续进深滑条">
+          <span id="woyou-scrubber-readout" class="woyou-scrubber-readout">25%</span>
+        </div>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <div id="woyou-tally" class="woyou-tally" aria-live="polite">
+          <span>已点亮 <strong>0 / 4</strong></span>
+          <span class="btn-sub">枚卧游印</span>
+        </div>
+      </div>
+
+      <!-- Act 2 Controls -->
+      <div id="dock-sanyuan" class="dock-panel" hidden role="group" aria-label="第二幕三远透镜控制栏">
+        <div id="sanyuan-modes-group" class="dock-panel"></div>
+        <button type="button" id="btn-sanyuan-contrast-alt" class="dock-btn sanyuan-contrast-btn" aria-pressed="false" hidden>
+          <span class="btn-title" id="sanyuan-contrast-title">对比演示</span>
+          <span class="btn-sub" id="sanyuan-contrast-sub">平视 vs 仰视</span>
+        </button>
+        <button type="button" id="btn-sanyuan-replay" class="dock-btn sanyuan-replay-btn">
+          <span class="btn-title">重播运镜</span>
+          <span class="btn-sub">重演游目推镜</span>
+        </button>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <button type="button" id="btn-sanyuan-triptych" class="dock-btn sanyuan-triptych-btn" aria-pressed="false">
+          <span class="btn-title">三远对比法</span>
+          <span class="btn-sub">高·深·平同屏对照</span>
+        </button>
+        <button type="button" id="btn-perspective-compare" class="dock-btn" aria-pressed="false">
+          <span class="btn-title">中西透视对照镜</span>
+          <span class="btn-sub">焦点 vs 三远散点</span>
+        </button>
+        <div class="orbit-hint-pill">单指拖动可“自由游眼”</div>
+      </div>
+
+      <!-- Act 3 Controls -->
+      <div id="dock-cunfa" class="dock-panel" hidden role="group" aria-label="第三幕寻山问皴笔刷栏">
+        <div id="cunfa-buttons-group" class="dock-panel"></div>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <button type="button" id="btn-cunfa-demo" class="dock-btn">
+          <span class="btn-title">大师示范</span>
+          <span class="btn-sub">规范笔墨演示</span>
+        </button>
+        <button type="button" id="btn-cunfa-clear" class="dock-btn">
+          <span class="btn-title">清空重画</span>
+          <span class="btn-sub">洗砚再试</span>
+        </button>
+        <button type="button" id="btn-cunfa-apply" class="dock-btn cunfa-action-primary">
+          <span class="btn-title">套用至整座主峰</span>
+          <span class="btn-sub">3D山骨实时换皴</span>
+        </button>
+        <button type="button" id="btn-cunfa-board-toggle" class="dock-btn cunfa-action-secondary" aria-pressed="true">
+          <span class="btn-title" id="cunfa-board-toggle-title">收起画板赏主峰</span>
+          <span class="btn-sub">全景观察主峰</span>
+        </button>
+      </div>
+
+      <!-- Act 4 Controls -->
+      <div id="dock-dynasty" class="dock-panel dock-panel-dynasty" hidden role="group" aria-label="第四幕千年画境时光轴">
+        <div class="dynasty-slider-row">
+          <span class="timeline-label">千年山水时光轴</span>
+          <input type="range" id="dynasty-slider" class="dynasty-slider" min="0" max="5" step="1" value="2" aria-label="千年山水朝代滑块">
+          <span id="dynasty-step-readout" class="timeline-label">五代北宋 · 3 / 6</span>
+        </div>
+        <div class="dynasty-era-row">
+          <div id="dynasty-eras-group" class="dock-panel"></div>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <button type="button" id="btn-open-summary" class="dock-btn cunfa-action-primary">
+            <span class="btn-title">四步赏画图谱</span>
+            <span class="btn-sub">课程总结锦囊</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Stealth Console (Bottom-Right) -->
+  <div id="teacher-console">
+    <div id="teacher-drawer" class="xuan-surface scroll-brackets" hidden role="region" aria-label="教师隐形讲台面板">
+      <h3 class="teacher-drawer-title">教师隐形讲台</h3>
+      <button type="button" id="btn-teacher-guide" class="teacher-action-btn" aria-pressed="false">
+        <span>教学辅助层</span>
+        <span class="kbd-chip">G</span>
+      </button>
+      <button type="button" id="btn-teacher-prompt" class="teacher-action-btn" aria-pressed="false">
+        <span>课堂追问锦囊</span>
+        <span class="kbd-chip">Q</span>
+      </button>
+      <button type="button" id="btn-teacher-reset" class="teacher-action-btn">
+        <span>重置视角</span>
+        <span class="kbd-chip">R</span>
+      </button>
+      <button type="button" id="btn-teacher-ambience" class="teacher-action-btn" aria-pressed="false">
+        <span>山泉微声</span>
+        <span class="kbd-chip" id="ambience-status-chip">关</span>
+      </button>
+      <p class="teacher-shortcut-note">快捷键：1–4 切幕 · G 辅助 · Q 追问 · R 复位 · F 全屏</p>
+    </div>
+
+    <button type="button" id="teacher-toggle" class="teacher-seal-trigger" aria-expanded="false" aria-label="打开教师隐形讲台">
+      <span class="teacher-seal-char">师</span>
+      <span class="teacher-seal-sub">讲台</span>
+    </button>
+  </div>
+
+  <!-- Act 2 San-Yuan Contrast Triptych Modal (三远对比法 · 同屏意境对照) -->
+  <div id="sanyuan-triptych-stage" hidden role="dialog" aria-modal="true" aria-labelledby="triptych-stage-title">
+    <div class="triptych-dialog xuan-surface scroll-brackets">
+      <div class="triptych-inner">
+        <header class="triptych-header">
+          <div class="compare-title-group">
+            <span class="plaque-badge">第二幕 · 对比法悟意境</span>
+            <h2 id="triptych-stage-title" class="compare-main-title">三远对比法 · 同屏比出“多高、多深、多辽阔”</h2>
+          </div>
+          <button type="button" id="btn-triptych-close" class="modal-btn is-primary">返回 3D 体验 (Esc)</button>
+        </header>
+        <div id="sanyuan-triptych-grid" class="triptych-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Act 2 Full-Stage Western vs Chinese Perspective Comparator -->
+  <div id="perspective-compare-stage" hidden role="dialog" aria-modal="true" aria-labelledby="compare-stage-title">
+    <div class="compare-dialog xuan-surface scroll-brackets">
+      <div class="compare-inner">
+        <header class="compare-header">
+          <div class="compare-title-group">
+            <span class="plaque-badge">第二幕 · 透视对比实验室</span>
+            <h2 id="compare-stage-title" class="compare-main-title">中西透视对照镜 · 一眼看懂中国画为何没有唯一“消失点”</h2>
+          </div>
+          <div class="compare-header-actions">
+            <div class="compare-mode-switcher" role="tablist" aria-label="透视对比模式">
+              <button type="button" id="btn-compare-mode-split" class="compare-mode-btn is-active" role="tab" aria-selected="true" data-compare-mode="split">双屏并排对比</button>
+              <button type="button" id="btn-compare-mode-curtain" class="compare-mode-btn" role="tab" aria-selected="false" data-compare-mode="curtain">卷帘拉幕对比</button>
+            </div>
+            <button type="button" id="btn-compare-close" class="modal-btn is-primary">返回 3D 体验 (Esc)</button>
+          </div>
+        </header>
+
+        <!-- Mode A: Side-by-Side Real-Painting Comparison -->
+        <div id="compare-split-view" class="compare-split-grid">
+          <section class="compare-card is-western" aria-label="西方单点焦点透视对照">
+            <div class="compare-card-head">
+              <div class="compare-card-title-row">
+                <span class="compare-icon-badge is-west" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="6" width="20" height="12" rx="2.5"></rect>
+                    <circle cx="14" cy="12" r="3.6"></circle>
+                    <path d="M10 6l1.5-2.5h5L18 6"></path>
+                    <path d="M14 18v7M14 18l-6 7M14 18l6 7"></path>
+                  </svg>
+                </span>
+                <h3 class="compare-card-title" id="compare-west-title">西方 · 单点焦点透视</h3>
+              </div>
+              <span class="compare-pill-badge is-west" id="compare-west-badge">站定原地 · 单眼拍照</span>
+            </div>
+            <div class="compare-media-frame is-west">
+              <img id="compare-west-img" class="compare-painting-img" alt="《早春图》西方单点透视取景对照">
+              <svg id="compare-west-svg" class="compare-overlay-svg" viewBox="0 0 1000 750" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <div class="compare-card-footer">
+              <p id="compare-west-takeaway" class="compare-takeaway is-west"></p>
+              <div id="compare-west-losses" class="compare-west-losses" aria-label="西方单点透视丢失区域">
+                <span class="compare-loss-chip">× 峰顶太高被切掉</span>
+                <span class="compare-loss-chip">× 山后古寺全被挡住</span>
+                <span class="compare-loss-chip">× 远江水岸装不下</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="compare-card is-chinese" aria-label="中国三远散点透视对照">
+            <div class="compare-card-head">
+              <div class="compare-card-title-row">
+                <span class="compare-icon-badge is-east" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="15" cy="5.5" r="2.5"></circle>
+                    <path d="M14 9l-2 6 4 3 1.5 6M12 15l-4 7M14 10.5l4.5 2.5"></path>
+                    <path d="M21 9v15"></path>
+                  </svg>
+                </span>
+                <h3 class="compare-card-title" id="compare-east-title">中国 · 三远散点透视</h3>
+              </div>
+              <span class="compare-pill-badge is-east" id="compare-east-badge">边走边看 · 移步换景</span>
+            </div>
+            <div class="compare-media-frame is-east">
+              <img id="compare-east-img" class="compare-painting-img" alt="《早春图》中国三远散点透视游观图解">
+              <svg id="compare-east-svg" class="compare-overlay-svg is-interactive" viewBox="0 0 1000 750" preserveAspectRatio="none" role="img" aria-label="三远可交互视点框"></svg>
+            </div>
+            <div class="compare-east-footer">
+              <p id="compare-east-takeaway" class="compare-takeaway is-east"></p>
+              <div id="compare-jump-pills" class="compare-jump-pills" role="group" aria-label="切入对应3D三远视角"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Mode B: Interactive Whiteboard Curtain Wipe -->
+        <div id="compare-curtain-view" class="compare-curtain-wrap" hidden>
+          <div id="compare-curtain-stage" class="compare-curtain-stage" style="--curtain-pct: 50%;">
+            <img id="compare-curtain-img" class="compare-painting-img" alt="《早春图》中西透视卷帘对比">
+            <svg id="compare-curtain-west-svg" class="compare-overlay-svg is-curtain-left" viewBox="0 0 1000 750" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg id="compare-curtain-east-svg" class="compare-overlay-svg is-interactive is-curtain-right" viewBox="0 0 1000 750" preserveAspectRatio="none" role="img" aria-label="卷帘右侧三远视角框"></svg>
+            <span class="curtain-side-tag is-west">西方单点透视（固定机位）</span>
+            <span class="curtain-side-tag is-east">中国三远散点（移步换景）</span>
+            <div id="compare-curtain-divider" class="curtain-divider" role="slider" aria-label="拖动对比西方焦点与中国三远透视" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0">
+              <div class="curtain-divider-line"></div>
+              <div class="curtain-divider-handle">◄ 拖动对比 ►</div>
+            </div>
+          </div>
+          <div class="compare-curtain-controls">
+            <div class="curtain-slider-group">
+              <span class="curtain-slider-label">左 · 西方单点</span>
+              <input type="range" id="compare-curtain-range" class="curtain-range-input" min="10" max="90" step="1" value="50" aria-label="卷帘拉幕滑块">
+              <span class="curtain-slider-label">右 · 中国三远</span>
+            </div>
+            <div id="compare-curtain-jump-pills" class="compare-jump-pills" role="group" aria-label="直接飞入3D三远视角"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Socratic Prompt Modal (课堂追问锦囊) -->
+  <div id="prompt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="prompt-question">
+    <div class="prompt-card xuan-surface scroll-brackets">
+      <div class="prompt-card-inner">
+        <div class="prompt-meta-row">
+          <span id="prompt-act-badge" class="plaque-badge">课堂追问锦囊</span>
+          <span id="prompt-counter" class="plaque-meta-pill">追问 1 / 2</span>
+        </div>
+        <h2 id="prompt-question" class="prompt-question"></h2>
+        <div id="prompt-tip-box" class="prompt-tip-box" hidden></div>
+        <div class="prompt-actions">
+          <button type="button" id="btn-prompt-next" class="modal-btn">切换问题 (1/2 ↔ 2/2)</button>
+          <button type="button" id="btn-prompt-tip" class="modal-btn">显示点拨</button>
+          <button type="button" id="btn-prompt-close" class="modal-btn is-primary">关闭 (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Act 4 Four-Step Appreciation Roadmap Modal (四步赏画图谱) -->
+  <div id="summary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+    <div class="summary-card xuan-surface scroll-brackets">
+      <div class="summary-inner">
+        <div class="summary-header">
+          <div>
+            <h2 id="summary-modal-title" class="summary-title">四步赏画图谱 · 读懂中国山水画</h2>
+            <p class="summary-subtitle">入画寻径 → 三远观势 → 细察皴法 → 知人悟境</p>
+          </div>
+          <button type="button" id="btn-summary-close" class="modal-btn is-primary">收卷返回 (Esc)</button>
+        </div>
+        <div id="summary-grid" class="summary-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graceful Song-Ink Loading Curtain -->
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <div class="seal-mark loading-seal">入画<br>早春</div>
+    <div class="loading-text">正在展轴研墨 · 启幕北宋山川…</div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data/curriculum-data.js"></script>
+  <script src="js/audio/guqin-synth.js"></script>
+  <script src="js/scene/woyou-3d-world.js"></script>
+  <script src="js/scene/shanshui-world.js"></script>
+  <script src="js/modules/cunfa-studio.js"></script>
+  <script src="js/ui/controller.js"></script>
+</body>
+</html>
